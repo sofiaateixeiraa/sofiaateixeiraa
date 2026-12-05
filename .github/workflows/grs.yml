@@ -195,7 +195,7 @@ jobs:
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: pin
-          options: username=sofiaateixeiraa&repo=Umbrella-Corporation-Site&theme=react&bg_color=1F222E&title_color=F23E5E&icon_color=F43F5E&hide_border=true&show_icons=false
+          options: username=sofiaateixeiraa&repo=umbrella-corporation-site&theme=react&bg_color=1F222E&title_color=F23E5E&icon_color=F43F5E&hide_border=true&show_icons=false
           path: profile/pin-Umbrella-Corporation-Site.svg
           token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -203,7 +203,7 @@ jobs:
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: pin
-          options: username=sofiaateixeiraa&repo=ComicTrack&theme=react&bg_color=1F222E&title_color=F23E5E&icon_color=F43F5E&hide_border=true&show_icons=false
+          options: username=sofiaateixeiraa&repo=comictrack&theme=react&bg_color=1F222E&title_color=F23E5E&icon_color=F43F5E&hide_border=true&show_icons=false
           path: profile/pin-ComicTrack.svg
           token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -211,7 +211,7 @@ jobs:
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: pin
-          options: username=sofiaateixeiraa&repo=SensiGlove&theme=react&bg_color=1F222E&title_color=F23E5E&icon_color=F43F5E&hide_border=true&show_icons=false
+          options: username=sofiaateixeiraa&repo=sensiglove&theme=react&bg_color=1F222E&title_color=F23E5E&icon_color=F43F5E&hide_border=true&show_icons=false
           path: profile/pin-SensiGlove.svg
           token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -219,7 +219,7 @@ jobs:
         uses: stats-organization/github-readme-stats-action@v2
         with:
           card: pin
-          options: username=sofiaateixeiraa&repo=ISTEConnect&theme=react&bg_color=1F222E&title_color=F23E5E&icon_color=F43F5E&hide_border=true&show_icons=false
+          options: username=sofiaateixeiraa&repo=isteconnect&theme=react&bg_color=1F222E&title_color=F23E5E&icon_color=F43F5E&hide_border=true&show_icons=false
           path: profile/pin-ISTEConnect.svg
           token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -237,14 +237,14 @@ jobs:
           from pathlib import Path
           from urllib.request import Request, urlopen
 
-          # "owner/repo": the card files use only the repo part
-          # (profile/pin-<repo>.svg and profile/previews/<repo>.jpg).
-          repos = [
-              "sofiaateixeiraa/Umbrella-Corporation-Site",
-              "sofiaateixeiraa/ComicTrack",
-              "sofiaateixeiraa/SensiGlove",
-              "sofiaateixeiraa/ISTEConnect",
-          ]
+          # "owner/repo": "title shown on the card". The title also names the
+          # card files (profile/pin-<title>.svg and profile/previews/<title>.jpg).
+          repos = {
+              "sofiaateixeiraa/umbrella-corporation-site": "Umbrella-Corporation-Site",
+              "sofiaateixeiraa/comictrack": "ComicTrack",
+              "sofiaateixeiraa/sensiglove": "SensiGlove",
+              "sofiaateixeiraa/isteconnect": "ISTEConnect",
+          }
           languages_url = "https://api.github.com/repos/{}/languages"
           linguist_url = "https://raw.githubusercontent.com/github-linguist/linguist/main/lib/linguist/languages.yml"
           language_group = re.compile(
@@ -271,8 +271,7 @@ jobs:
                   if color_match:
                       language_colors[current_language] = color_match.group(1)
 
-          for full_name in repos:
-              repo = full_name.split("/", 1)[1]
+          for full_name, repo in repos.items():
               request = Request(
                   languages_url.format(full_name),
                   headers={
@@ -348,6 +347,17 @@ jobs:
               )
               if title_count != 1:
                   raise RuntimeError(f"Could not align the title in {svg_path}")
+
+              # The card shows the repo name as GitHub returns it (lowercase);
+              # show the formatted title instead.
+              svg, title_text_count = re.subn(
+                  r'(data-testid="header"\s*>)[^<]*(</text>)',
+                  lambda match: match.group(1) + escape(repo) + match.group(2),
+                  svg,
+                  count=1,
+              )
+              if title_text_count != 1:
+                  raise RuntimeError(f"Could not set the title in {svg_path}")
 
               svg, title_y_count = re.subn(
                   r'(data-testid="card-title"\s+transform="translate\(25, )35(\)")',
