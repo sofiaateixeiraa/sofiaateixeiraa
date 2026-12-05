@@ -223,6 +223,14 @@ jobs:
           path: profile/pin-ISTEConnect.svg
           token: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Pin BM Leitor+
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: pin
+          options: username=sofiaateixeiraa&repo=bm-leitor-plus&theme=react&bg_color=1F222E&title_color=F23E5E&icon_color=F43F5E&hide_border=true&show_icons=false
+          path: profile/pin-BM-Leitor-Plus.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Show up to three languages on each pin
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -237,13 +245,15 @@ jobs:
           from pathlib import Path
           from urllib.request import Request, urlopen
 
-          # "owner/repo": "title shown on the card". The title also names the
-          # card files (profile/pin-<title>.svg and profile/previews/<title>.jpg).
+          # "owner/repo": ("card file name", "title shown on the card").
+          # The file name is used for profile/pin-<name>.svg and
+          # profile/previews/<name>.jpg.
           repos = {
-              "sofiaateixeiraa/umbrella-corporation-site": "Umbrella-Corporation-Site",
-              "sofiaateixeiraa/comictrack": "ComicTrack",
-              "sofiaateixeiraa/sensiglove": "SensiGlove",
-              "sofiaateixeiraa/isteconnect": "ISTEConnect",
+              "sofiaateixeiraa/umbrella-corporation-site": ("Umbrella-Corporation-Site", "Umbrella-Corporation-Site"),
+              "sofiaateixeiraa/comictrack": ("ComicTrack", "ComicTrack"),
+              "sofiaateixeiraa/sensiglove": ("SensiGlove", "SensiGlove"),
+              "sofiaateixeiraa/isteconnect": ("ISTEConnect", "ISTEConnect"),
+              "sofiaateixeiraa/bm-leitor-plus": ("BM-Leitor-Plus", "BM Leitor+"),
           }
           languages_url = "https://api.github.com/repos/{}/languages"
           linguist_url = "https://raw.githubusercontent.com/github-linguist/linguist/main/lib/linguist/languages.yml"
@@ -271,7 +281,7 @@ jobs:
                   if color_match:
                       language_colors[current_language] = color_match.group(1)
 
-          for full_name, repo in repos.items():
+          for full_name, (name, title) in repos.items():
               request = Request(
                   languages_url.format(full_name),
                   headers={
@@ -300,7 +310,7 @@ jobs:
                   # (~8px per character at 15px, plus the dot and a gap).
                   x += max(90, 15 + len(language) * 8 + 22)
 
-              svg_path = Path(f"profile/pin-{repo}.svg")
+              svg_path = Path(f"profile/pin-{name}.svg")
               svg = svg_path.read_text(encoding="utf-8")
 
               svg, height_count = re.subn(
@@ -352,7 +362,7 @@ jobs:
               # show the formatted title instead.
               svg, title_text_count = re.subn(
                   r'(data-testid="header"\s*>)[^<]*(</text>)',
-                  lambda match: match.group(1) + escape(repo) + match.group(2),
+                  lambda match: match.group(1) + escape(title) + match.group(2),
                   svg,
                   count=1,
               )
@@ -419,7 +429,7 @@ jobs:
               if count != 1:
                   raise RuntimeError(f"Could not find the language row in {svg_path}")
 
-              preview_path = Path(f"profile/previews/{repo}.jpg")
+              preview_path = Path(f"profile/previews/{name}.jpg")
               if not preview_path.exists():
                   raise RuntimeError(f"Missing preview image: {preview_path}")
               preview_b64 = base64.b64encode(preview_path.read_bytes()).decode("ascii")
