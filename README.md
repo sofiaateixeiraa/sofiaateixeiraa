@@ -28,16 +28,16 @@ const sofia = {
 <details open>
   <summary><h2>📂 My Projects</h2></summary>
   <p align="left">
-    <a href="https://github.com/sofiaateixeiraa/ISTEConnect">
+    <a href="https://github.com/sofiaateixeiraa/isteconnect">
       <img width="278" alt="ISTEConnect project card" src="https://raw.githubusercontent.com/sofiaateixeiraa/sofiaateixeiraa/output/profile/pin-ISTEConnect.svg" />
     </a>
-    <a href="https://github.com/sofiaateixeiraa/ComicTrack">
+    <a href="https://github.com/sofiaateixeiraa/comictrack">
       <img width="278" alt="ComicTrack project card" src="https://raw.githubusercontent.com/sofiaateixeiraa/sofiaateixeiraa/output/profile/pin-ComicTrack.svg" />
     </a>
-    <a href="https://github.com/sofiaateixeiraa/Umbrella-Corporation-Site">
+    <a href="https://github.com/sofiaateixeiraa/umbrella-corporation-site">
       <img width="278" alt="Umbrella Corporation Site project card" src="https://raw.githubusercontent.com/sofiaateixeiraa/sofiaateixeiraa/output/profile/pin-Umbrella-Corporation-Site.svg" />
     </a>
-    <a href="https://github.com/sofiaateixeiraa/SensiGlove">
+    <a href="https://github.com/sofiaateixeiraa/sensiglove">
       <img width="278" alt="SensiGlove project card" src="https://raw.githubusercontent.com/sofiaateixeiraa/sofiaateixeiraa/output/profile/pin-SensiGlove.svg" />
     </a>
   </p>
