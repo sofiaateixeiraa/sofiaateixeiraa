@@ -34,6 +34,9 @@ const sofia = {
     <a href="https://github.com/sofiaateixeiraa/comictrack">
       <img width="278" alt="ComicTrack project card" src="https://raw.githubusercontent.com/sofiaateixeiraa/sofiaateixeiraa/output/profile/pin-ComicTrack.svg" />
     </a>
+    <a href="https://github.com/sofiaateixeiraa/bm-leitor-plus">
+      <img width="278" alt="BM Leitor+ project card" src="https://raw.githubusercontent.com/sofiaateixeiraa/sofiaateixeiraa/output/profile/pin-BM-Leitor-Plus.svg" />
+    </a>
     <a href="https://github.com/sofiaateixeiraa/umbrella-corporation-site">
       <img width="278" alt="Umbrella Corporation Site project card" src="https://raw.githubusercontent.com/sofiaateixeiraa/sofiaateixeiraa/output/profile/pin-Umbrella-Corporation-Site.svg" />
     </a>
